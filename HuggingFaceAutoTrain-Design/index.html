@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hugging Face AutoTrain Workspace Prototype</title>
+    <link rel="stylesheet" href="./src/styles.css?v=2" />
+  </head>
+  <body>
+    <header class="hf-topbar">
+      <a class="brand" href="#top"><img src="../HuggingFaceAutoTrain/assets/product-logo.svg" alt="Hugging Face" /><b>AutoTrain</b></a>
+      <nav><button>Models</button><button>Datasets</button><button>Spaces</button><button class="is-active">AutoTrain</button></nav>
+      <button class="account">DD</button>
+    </header>
+
+    <main class="app" id="top">
+      <aside class="project-list">
+        <button class="new-project">+ New project</button>
+        <div class="project is-active"><b>support-ticket-classifier</b><span>Text classification</span></div>
+        <div class="project"><b>invoice-extractor</b><span>Token classification</span></div>
+        <div class="project"><b>review-sentiment</b><span>LLM fine-tune</span></div>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-head">
+          <div><span>Private project</span><h1>support-ticket-classifier</h1></div>
+          <button id="startTraining">Start training</button>
+        </div>
+
+        <div class="wizard">
+          <button class="is-active" data-step="project">1 Project</button>
+          <button data-step="data">2 Data</button>
+          <button data-step="readiness">3 Readiness</button>
+          <button data-step="config">4 Config</button>
+          <button data-step="train">5 Train</button>
+          <button data-step="publish">6 Publish</button>
+        </div>
+
+        <section class="screen is-active" data-screen="project">
+          <div class="split">
+            <div class="card selected"><span>Task</span><strong>Text classification</strong><p>Route support tickets by billing, product, risk, and account health.</p></div>
+            <div class="card"><span>Output</span><strong>Hub model artifact</strong><p>Model checkpoint, training metrics, model card, and inference widget.</p></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="data">
+          <div class="upload-box"><b>support_tickets.csv</b><span>14,820 rows • 6 labels • 1.8% empty values</span><button>Replace dataset</button></div>
+          <div class="table-preview"><div><b>text</b><b>label</b><b>confidence</b></div><p><span>Refund not received after payment...</span><span>billing</span><span>0.91</span></p><p><span>Account locked after password reset...</span><span>account</span><span>0.88</span></p></div>
+        </section>
+
+        <section class="screen" data-screen="readiness">
+          <div class="advisor">
+            <div><span>Added feature</span><strong>82/100</strong><p>Good to train after fixing one underrepresented label.</p></div>
+            <ul><li class="pass">PII removed from text column</li><li class="warn">Refund class underrepresented</li><li class="pass">Train/validation split stable</li><li class="pass">Budget estimate within limit</li></ul>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="config">
+          <div class="config-grid">
+            <label>Base model<select><option>distilbert-base-uncased</option><option>bert-base-uncased</option></select></label>
+            <label>Epochs<input type="number" value="3" /></label>
+            <label>Learning rate<input type="text" value="2e-5" /></label>
+            <label>Budget guardrail<input type="text" value="$18 max" /></label>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="train">
+          <div class="job-card"><b id="jobStatus">Job ready</b><div class="progress"><i id="jobProgress"></i></div><p id="jobCopy">Start training to simulate logs and model quality output.</p></div>
+          <div class="logs" id="logs">Waiting for run...</div>
+        </section>
+
+        <section class="screen" data-screen="publish">
+          <div class="publish-card"><strong>Ready to publish</strong><p>Evaluation passed. Model card includes dataset warnings, intended use, and limitation notes.</p><button>Publish to Hub</button></div>
+        </section>
+      </section>
+
+      <aside class="preview">
+        <span>Process reference</span>
+        <img src="../HuggingFaceAutoTrain/assets/autotrain-process.png" alt="AutoTrain process visual" />
+        <div class="mini-metrics"><div><b>14.8K</b><span>rows</span></div><div><b>6</b><span>labels</span></div><div><b>82</b><span>ready</span></div></div>
+      </aside>
+    </main>
+    <script src="./src/app.js?v=2"></script>
+  </body>
+</html>

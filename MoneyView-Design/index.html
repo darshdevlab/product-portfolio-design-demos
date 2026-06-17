@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoneyView Top-Up Advisor Prototype</title>
+    <meta
+      name="description"
+      content="Interactive MoneyView-style active-loan top-up advisor prototype."
+    />
+    <link rel="stylesheet" href="./src/styles.css?v=moneyview-design-10" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="MoneyView Design home">
+        <img src="./assets/moneyview-logo.svg" alt="MoneyView" />
+        <span>Top-Up Advisor</span>
+      </a>
+    </header>
+
+    <main class="prototype-shell" id="top">
+      <section class="phone-shell" aria-label="Interactive MoneyView mobile app prototype">
+        <div class="phone-top">
+          <span>9:41</span>
+          <i></i>
+          <span>100%</span>
+        </div>
+
+        <div class="app-screen">
+          <section class="screen is-active" data-screen="home" aria-label="MoneyView home">
+            <div class="mv-home-header">
+              <div class="app-bar">
+                <img src="./assets/moneyview-logo.svg" alt="MoneyView" />
+                <div class="app-bar-actions">
+                  <button class="reward-chip" type="button" aria-label="MoneyView rewards"><i></i>538</button>
+                  <button class="hamburger" type="button" aria-label="Menu"><span></span></button>
+                </div>
+              </div>
+
+              <article class="loan-banner">
+                <div>
+                  <b>Personal Loan</b>
+                  <strong>Get up to INR 10 Lakhs in 10 minutes!</strong>
+                  <button type="button">Apply for Personal Loan</button>
+                </div>
+                <img src="./assets/moneyview-loan-banner.webp" alt="" />
+              </article>
+              <div class="banner-dots" aria-label="Loan banner carousel">
+                <i class="is-active"></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+
+            <article class="upi-panel">
+              <div class="panel-title">
+                <span><i class="upi-title-icon"></i>MoneyView UPI</span>
+                <em>Pay EMI & earn flat INR 10</em>
+              </div>
+              <div class="upi-grid">
+                <button type="button">
+                  <i class="upi-shortcut pay-contact" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" role="img">
+                      <rect x="9" y="7" width="14" height="18" rx="3.2" />
+                      <path d="M12.6 11.4h6.8M12.6 15.2h6.8M12.6 19h4.6" />
+                      <circle cx="22.8" cy="21.8" r="4.6" />
+                      <path d="M20.7 20.5h4.1M20.7 22.7h4.1" />
+                    </svg>
+                  </i>
+                  <span>Pay contact</span>
+                </button>
+                <button type="button">
+                  <i class="upi-shortcut pay-bill" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" role="img">
+                      <path d="M10 6.5h12v19l-2.1-1.2-1.9 1.2-2-1.2-2 1.2-1.9-1.2-2.1 1.2v-19Z" />
+                      <path d="M13 12h6M13 16h6M13 20h4" />
+                    </svg>
+                  </i>
+                  <span>Pay bills</span>
+                </button>
+                <button type="button">
+                  <i class="upi-shortcut my-upi" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" role="img">
+                      <path d="M16 9.8v12.4M9.8 16h12.4M11.7 11.7l8.6 8.6M20.3 11.7l-8.6 8.6" />
+                      <circle cx="16" cy="16" r="8.8" />
+                      <circle cx="16" cy="16" r="2.4" />
+                    </svg>
+                  </i>
+                  <span>My UPI</span>
+                </button>
+              </div>
+              <div class="upi-foot">
+                <span>UPI ID: rajesh.kumar@mvupi</span>
+                <b class="upi-powered"><small>Powered by</small>UPI</b>
+              </div>
+            </article>
+
+            <section class="native-section">
+              <h2>My Products</h2>
+              <article class="native-row">
+                <i class="icon gold-locker"></i>
+                <div>
+                  <b>Gold Locker</b>
+                  <span>INR 117.56</span>
+                </div>
+                <small>Weight 14.2 mg</small>
+              </article>
+              <article class="native-row">
+                <i class="icon credit-score"></i>
+                <div>
+                  <b>Credit Tracker</b>
+                  <span>782/900</span>
+                </div>
+                <small>Excellent</small>
+              </article>
+            </section>
+
+            <div class="divider-title"><span></span><b>Explore More</b><span></span></div>
+
+            <section class="native-section loan-stack">
+              <h2>Loans</h2>
+              <article class="active-loan">
+                <div class="loan-card-head">
+                  <div>
+                    <b>Current Personal Loan</b>
+                    <strong>INR 2,34,000</strong>
+                  </div>
+                  <em>Active</em>
+                </div>
+                <div class="loan-meta-grid">
+                  <div><span>EMI due</span><b>05 Jun 2026</b></div>
+                  <div><span>Monthly EMI</span><b>INR 8,254</b></div>
+                  <div><span>Paid</span><b>12/12</b></div>
+                </div>
+                <div class="repay-progress"><i></i></div>
+              </article>
+
+              <button class="advisor-entry" type="button" data-go="advisor">
+                <i class="advisor-mark"></i>
+                <div>
+                  <span>Pre-approved top-up path</span>
+                  <strong>INR 85,000 available</strong>
+                  <p>Check amount, reason codes, and EMI impact before applying.</p>
+                </div>
+                <em>Review</em>
+              </button>
+            </section>
+          </section>
+
+          <section class="screen" data-screen="advisor" aria-label="Eligibility advisor">
+            <div class="screen-bar">
+              <button type="button" data-go="home">Back</button>
+              <span>Credit Path Advisor</span>
+            </div>
+            <article class="hero-card">
+              <span>Eligible now</span>
+              <strong>INR 85,000</strong>
+              <p>Valid for 7 days. This is based on repayment quality, bureau movement, income stability, and DTI guardrails.</p>
+            </article>
+            <div class="checks-list">
+              <article class="pass"><b>Repayment record</b><span>12 on-time payments</span><em>Excellent</em></article>
+              <article class="pass"><b>Bureau quality</b><span>782 score, +32 points in 6 months</span><em>Strong</em></article>
+              <article class="pass"><b>Income and DTI</b><span>INR 1,25,000 monthly income, 28% DTI</span><em>Safe</em></article>
+              <article><b>Policy guardrail</b><span>Final amount depends on partner and disbursal checks</span><em>Final check</em></article>
+            </div>
+            <button class="primary-action" type="button" data-go="calculator">Calculate EMI impact</button>
+          </section>
+
+          <section class="screen" data-screen="calculator" aria-label="EMI calculator">
+            <div class="screen-bar">
+              <button type="button" data-go="advisor">Back</button>
+              <span>Top-up calculator</span>
+            </div>
+            <article class="calc-card">
+              <label for="amountRange">Top-up amount</label>
+              <strong id="amountValue">INR 85,000</strong>
+              <input id="amountRange" type="range" min="25000" max="100000" step="5000" value="85000" />
+              <label for="tenureRange">New tenure</label>
+              <strong id="tenureValue">36 months</strong>
+              <input id="tenureRange" type="range" min="18" max="48" step="6" value="36" />
+            </article>
+            <div class="impact-grid">
+              <div><span>Current EMI</span><b>INR 8,254</b></div>
+              <div><span>New EMI</span><b id="emiValue">INR 9,835</b></div>
+              <div><span>Monthly delta</span><b id="deltaValue">+ INR 1,581</b></div>
+              <div><span>DTI after top-up</span><b id="dtiValue">29.8%</b></div>
+            </div>
+            <div class="risk-strip">
+              <span>Responsible guardrail</span>
+              <b id="riskLabel">Safe to continue</b>
+            </div>
+            <button class="primary-action" type="button" data-go="offer">Review offer</button>
+          </section>
+
+          <section class="screen" data-screen="offer" aria-label="Offer review">
+            <div class="screen-bar">
+              <button type="button" data-go="calculator">Back</button>
+              <span>Review top-up offer</span>
+            </div>
+            <article class="offer-card">
+              <span>Pre-approved top-up</span>
+              <strong id="offerAmount">INR 85,000</strong>
+              <p>Disbursal to saved bank account after final consent and policy check.</p>
+              <div><span>Processing fee</span><b>INR 999</b></div>
+              <div><span>Foreclosure charge</span><b>0</b></div>
+              <div><span>Offer expiry</span><b>7 days</b></div>
+            </article>
+            <label class="consent-box">
+              <input id="consentCheck" type="checkbox" />
+              <span>I understand EMI impact, tenure change, and final policy checks.</span>
+            </label>
+            <button class="primary-action" type="button" id="acceptOffer" disabled>Accept offer</button>
+            <button class="secondary-action" type="button" data-go="support">Talk to support first</button>
+          </section>
+
+          <section class="screen" data-screen="support" aria-label="Support explanation">
+            <div class="screen-bar">
+              <button type="button" data-go="home">Back</button>
+              <span>Eligibility explanation</span>
+            </div>
+            <div class="chat-thread">
+              <p class="bot">You are eligible because repayment behavior is strong and DTI remains below the safe threshold.</p>
+              <p class="user">Why is the amount capped at INR 1,00,000?</p>
+              <p class="bot">A higher amount can push your monthly cash flow beyond the current guardrail.</p>
+              <p class="user">When can I get more?</p>
+              <p class="bot">Keep the next 2 EMIs on time. Your advisor will refresh the range automatically.</p>
+            </div>
+            <button class="primary-action" type="button" data-go="calculator">Continue with calculator</button>
+          </section>
+
+          <section class="screen" data-screen="success" aria-label="Success screen">
+            <div class="success-state">
+              <span>Offer accepted</span>
+              <strong>Top-up request submitted</strong>
+              <p>MoneyView will complete final checks and notify you when disbursal is ready.</p>
+              <div class="timeline">
+                <i></i><b>Consent captured</b>
+                <i></i><b>Final policy check</b>
+                <i></i><b>Bank transfer</b>
+              </div>
+              <button class="primary-action" type="button" data-go="home">Back to home</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="./src/app.js?v=moneyview-design-10"></script>
+  </body>
+</html>

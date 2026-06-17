@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perplexity Sonar Console Prototype</title>
+    <link rel="stylesheet" href="./src/styles.css?v=2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="../PerplexitySonar/assets/product-logo.svg" alt="Perplexity" />
+          <b>Sonar Console</b>
+        </div>
+        <nav>
+          <button class="is-active">Playground</button>
+          <button>API Keys</button>
+          <button>Usage</button>
+          <button>Docs</button>
+          <button>Logs</button>
+        </nav>
+        <div class="usage-card">
+          <span>Monthly usage</span>
+          <strong>18.4K</strong>
+          <i><em style="width:62%"></em></i>
+          <small>62% of free test quota</small>
+        </div>
+      </aside>
+
+      <main class="console">
+        <header class="console-top">
+          <div>
+            <span>SONAR API PLAYGROUND</span>
+            <h1>Grounded answer test</h1>
+          </div>
+          <button class="run-button" id="runQuery">Run query</button>
+        </header>
+
+        <section class="workbench">
+          <section class="composer">
+            <div class="panel-head">
+              <b>Prompt</b>
+              <span>OpenAI-compatible chat completion</span>
+            </div>
+            <textarea id="promptBox">What are the latest solar panel efficiency breakthroughs and which sources support the answer?</textarea>
+
+            <div class="settings-grid">
+              <label>
+                Model
+                <select id="modelSelect">
+                  <option>sonar-pro</option>
+                  <option>sonar</option>
+                  <option>sonar-reasoning</option>
+                </select>
+              </label>
+              <label>
+                Search recency
+                <select id="recencySelect">
+                  <option>Last month</option>
+                  <option>Last year</option>
+                  <option>Anytime</option>
+                </select>
+              </label>
+              <label>
+                Citation depth
+                <input id="depthRange" type="range" min="3" max="8" value="5" />
+              </label>
+              <label class="toggle-row">
+                <input id="trustToggle" type="checkbox" checked />
+                Show trust advisor
+              </label>
+            </div>
+
+            <div class="request-card">
+              <span>Request preview</span>
+              <pre id="requestPreview">POST /chat/completions
+model: sonar-pro
+search_recency_filter: month
+citations: 5</pre>
+            </div>
+          </section>
+
+          <section class="answer">
+            <div class="panel-head">
+              <b>Answer</b>
+              <span id="statusText">Ready</span>
+            </div>
+            <div class="answer-box" id="answerBox">
+              <p>Click <b>Run query</b> to simulate a Sonar response with citations, freshness, and trust checks.</p>
+            </div>
+            <div class="citation-row">
+              <button data-cite="0">1 Nature Energy</button>
+              <button data-cite="1">2 NREL</button>
+              <button data-cite="2">3 IEEE Spectrum</button>
+            </div>
+          </section>
+
+          <aside class="trust-panel" id="trustPanel">
+            <div class="panel-head">
+              <b>Citation Trust Advisor</b>
+              <span>Added feature</span>
+            </div>
+            <div class="score-card">
+              <span>Trust score</span>
+              <strong id="trustScore">88</strong>
+              <small>Good to ship with citations</small>
+            </div>
+            <div class="checks">
+              <div class="pass"><b>Primary evidence</b><span>3 official / journal sources</span></div>
+              <div class="pass"><b>Freshness</b><span>4 sources updated recently</span></div>
+              <div class="warn"><b>Promotional risk</b><span>1 company claim isolated</span></div>
+              <div class="pass"><b>Contradiction scan</b><span>No direct conflict found</span></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="lower-grid">
+          <div class="sources-panel">
+            <div class="panel-head"><b>Source inspection</b><span id="sourceStatus">Select a citation</span></div>
+            <div id="sourceDetail" class="source-detail">
+              <strong>Nature Energy</strong>
+              <p>Peer-reviewed article. Supports tandem perovskite-silicon efficiency claim.</p>
+              <span>Freshness: 2026 • Authority: High • Conflict: None</span>
+            </div>
+          </div>
+          <div class="json-panel">
+            <div class="panel-head"><b>API response</b><span>JSON</span></div>
+            <pre id="jsonOutput">{
+  "model": "sonar-pro",
+  "trust_score": 88,
+  "citations": 5,
+  "freshness": "high"
+}</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./src/app.js?v=2"></script>
+  </body>
+</html>
